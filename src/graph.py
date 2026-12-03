@@ -1,4 +1,3 @@
-
 class NetworkGraph:
     def __init__(self, directed = False):
         self.directed = directed
@@ -48,3 +47,24 @@ class NetworkGraph:
             for neighbour, weight in self.adj_list[node]:
                 rlist.append([node, neighbour, weight])
         return rlist
+    
+def create_sample_network():
+    graph = NetworkGraph(directed=False)
+
+    # Pahalı adım
+    graph.add_edge("R1", "R8", 25)
+
+    # Alternatif adımlar
+    graph.add_edge("R1", "R2", 4)
+    graph.add_edge("R1", "R3", 10)
+    graph.add_edge("R2", "R3", 2)
+    graph.add_edge("R2", "R4", 5)
+    graph.add_edge("R3", "R5", 3)
+    graph.add_edge("R4", "R5", 1)
+    graph.add_edge("R4", "R6", 8)
+    graph.add_edge("R5", "R6", 2)
+    graph.add_edge("R5", "R7", 7)
+    graph.add_edge("R6", "R8", 3)
+    graph.add_edge("R7", "R8", 1)
+
+    return graph
